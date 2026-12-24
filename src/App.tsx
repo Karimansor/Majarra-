@@ -513,247 +513,27 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5FB] text-[#0D0A6E] flex flex-col">
-      {/* Desktop Top Bar (hidden on mobile so app feels 100% native) */}
-      <header className="hidden lg:flex items-center justify-between gap-8 px-8 py-4 bg-white border-b border-slate-200 shrink-0">
-        <span className="text-lg font-extrabold tracking-tight text-[#0D0A6E] whitespace-nowrap shrink-0">
-          Majarra Studio
-        </span>
-
-        <nav className="flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Workspace views">
-          <button
-            type="button"
-            onClick={() => setInspectorTab('overview')}
-            className={`whitespace-nowrap shrink-0 transition-colors ${
-              inspectorTab === 'overview'
-                ? 'text-[#0D0A6E] font-bold underline underline-offset-8 decoration-2 decoration-[#EE56CB]'
-                : 'hover:text-[#0D0A6E]'
-            }`}
-          >
-            Interactive Preview
-          </button>
-          <button
-            type="button"
-            onClick={() => setInspectorTab('flutter')}
-            className={`whitespace-nowrap shrink-0 transition-colors ${
-              inspectorTab === 'flutter'
-                ? 'text-[#0D0A6E] font-bold underline underline-offset-8 decoration-2 decoration-[#28ACE4]'
-                : 'hover:text-[#0D0A6E]'
-            }`}
-          >
-            Flutter Code
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('home')}
-            className="whitespace-nowrap shrink-0 hover:text-[#0D0A6E] transition-colors"
-          >
-            Planets
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('rewards')}
-            className="whitespace-nowrap shrink-0 hover:text-[#0D0A6E] transition-colors"
-          >
-            Rewards
-          </button>
-        </nav>
-
-        <button
-          type="button"
-          onClick={handleToggleLanguage}
-          className="px-4 py-2 rounded-lg bg-[#0D0A6E] hover:bg-[#1c198d] text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
-        >
-          <Globe2 className="w-3.5 h-3.5" />
-          <span>{isAr ? 'Arabic (RTL)' : 'English (LTR)'}</span>
-        </button>
-      </header>
-
-      {/* Main Responsive Stage */}
-      <div className="flex-1 flex flex-col lg:flex-row lg:items-stretch lg:gap-8 lg:px-8 lg:py-6 max-w-[1440px] w-full mx-auto">
-        {/* Mobile: Full-viewport app; Desktop: Crisp Interactive Phone Frame */}
-        <div className="flex-1 lg:flex-none lg:w-[410px] flex items-stretch justify-center lg:items-start">
-          <div
-            dir={isAr ? 'rtl' : 'ltr'}
-            data-testid="madar-phone-stage"
-            className="w-full h-[100dvh] lg:h-[780px] lg:rounded-[40px] lg:border-[10px] lg:border-[#0D0A6E] lg:shadow-[0_24px_60px_rgba(13,10,110,0.22)] bg-white flex flex-col overflow-hidden relative"
-          >
-            <Suspense fallback={<ScreenSuspenseFallback />}>
-              {renderAppScreen()}
-            </Suspense>
-            {showSplash && (
-              <GalaxySplashScreen
-                key={splashKey}
-                language={progress.language}
-                onFinish={() => {
-                  playGalaxyChime(progress.soundEnabled);
-                  setShowSplash(false);
-                }}
-              />
-            )}
-          </div>
-        </div>
-
-        {/* Desktop Companion Panel: Screen Switcher, Palette, & Real Flutter Dart Code */}
-        <aside className="hidden lg:flex flex-1 flex-col min-w-0 max-h-[780px]">
-          {/* Switcher bar */}
-          <div className="flex items-center justify-between gap-4 mb-4">
-            <div>
-              <h1 className="text-2xl font-extrabold text-[#0D0A6E] tracking-tight">
-                {inspectorTab === 'overview'
-                  ? 'مجرة — Interactive Flutter UI Prototype'
-                  : 'Flutter 3 Source Files'}
-              </h1>
-              <p className="text-sm text-slate-600 mt-0.5">
-                {inspectorTab === 'overview'
-                  ? 'Play the live Arabic learning app on the left, jump to any screen below, or switch to the Flutter Dart code.'
-                  : 'Copy or download idiomatic Dart screens built with Rubik typography and RTL localization.'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-xl shrink-0">
-              <button
-                type="button"
-                onClick={() => setInspectorTab('overview')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors ${
-                  inspectorTab === 'overview'
-                    ? 'bg-[#0D0A6E] text-white'
-                    : 'text-slate-600 hover:text-[#0D0A6E]'
-                }`}
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Screens</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setInspectorTab('flutter')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors ${
-                  inspectorTab === 'flutter'
-                    ? 'bg-[#0D0A6E] text-white'
-                    : 'text-slate-600 hover:text-[#0D0A6E]'
-                }`}
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                <span>Dart Code</span>
-              </button>
-            </div>
-          </div>
-
-          {inspectorTab === 'overview' ? (
-            <div className="flex-1 overflow-y-auto space-y-5 pr-1">
-              {/* Screen Quick Jump Grid */}
-              <section className="bg-white rounded-2xl border border-slate-200 p-5">
-                <h2 className="text-sm font-bold text-[#0D0A6E] mb-3">
-                  Jump to Screen
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playTap(progress.soundEnabled);
-                      setSplashKey((k) => k + 1);
-                      setShowSplash(true);
-                    }}
-                    className="min-h-[38px] px-3.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap bg-[#0D0A6E] text-white hover:bg-[#1c198d]"
-                  >
-                    Galaxy Intro
-                  </button>
-                  {QUICK_JUMP_ITEMS.map((item) => {
-                    const isCurrent =
-                      item.id === 'game'
-                        ? screen === 'game' && activeGameId === item.gameId
-                        : screen === item.id;
-                    return (
-                      <button
-                        key={`${item.id}-${item.label}`}
-                        type="button"
-                        onClick={() => {
-                          playTap(progress.soundEnabled);
-                          if (item.id === 'game' && item.gameId && item.cat) {
-                            startSpecificGame(item.gameId, item.cat);
-                          } else {
-                            setScreen(item.id);
-                          }
-                        }}
-                        className={`min-h-[38px] px-3.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
-                          isCurrent
-                            ? 'bg-[#EE56CB] text-white'
-                            : 'bg-slate-100 text-[#0D0A6E] hover:bg-slate-200'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-
-              {/* Extracted Color Tokens & Font */}
-              <section className="bg-white rounded-2xl border border-slate-200 p-5">
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-sm font-bold text-[#0D0A6E] flex items-center gap-2">
-                    <Palette className="w-4 h-4 text-[#EE56CB]" />
-                    <span>Design System Tokens</span>
-                  </h2>
-                  <span className="text-xs text-slate-500">Font: Rubik (Regular & Bold)</span>
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  {MADAR_PALETTE.map((token) => (
-                    <div
-                      key={token.hex}
-                      className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50"
-                    >
-                      <span
-                        className="w-9 h-9 rounded-lg shrink-0 border border-black/5"
-                        style={{ backgroundColor: token.hex }}
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#0D0A6E] truncate">{token.name}</p>
-                        <p className="text-[11px] font-mono text-slate-500">{token.hex}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* Mini Flutter Quick Start */}
-              <section className="bg-white rounded-2xl border border-slate-200 p-5">
-                <h2 className="text-sm font-bold text-[#0D0A6E] mb-2">
-                  Run as Native Flutter App
-                </h2>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  The matching Flutter 3 project files are generated in <span className="font-mono text-[#0D0A6E]">flutter_madar/</span> inside the workspace and browsable under the Dart Code tab.
-                </p>
-                <div className="rounded-xl bg-[#0B102E] text-[#E6ECFF] p-3.5 font-mono text-xs space-y-1">
-                  <p>cd flutter_madar</p>
-                  <p>flutter pub get</p>
-                  <p>flutter run</p>
-                </div>
-                <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-                  <span>{FLUTTER_FILES_COUNT} Dart & config files ready</span>
-                  <button
-                    type="button"
-                    onClick={() => setInspectorTab('flutter')}
-                    className="font-semibold text-[#28ACE4] hover:underline"
-                  >
-                    Open Flutter Code
-                  </button>
-                </div>
-              </section>
-            </div>
-          ) : (
-            <div className="flex-1 min-h-0">
-              <Suspense fallback={<PanelSuspenseFallback />}>
-                <FlutterCodePanel
-                  activeFilePath={activeFlutterFile}
-                  onSelectFile={setActiveFlutterFile}
-                />
-              </Suspense>
-            </div>
-          )}
-        </aside>
+    <div className="min-h-screen bg-[#070B78] flex items-center justify-center p-0 lg:py-6 lg:px-4">
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        data-testid="madar-phone-stage"
+        className="w-full h-[100dvh] lg:h-[780px] lg:w-[410px] lg:rounded-[40px] lg:border-[10px] lg:border-[#0D0A6E] lg:shadow-[0_24px_60px_rgba(13,10,110,0.35)] bg-white flex flex-col overflow-hidden relative"
+      >
+        <Suspense fallback={<ScreenSuspenseFallback />}>
+          {renderAppScreen()}
+        </Suspense>
+        {showSplash && (
+          <GalaxySplashScreen
+            key={splashKey}
+            language={progress.language}
+            onFinish={() => {
+              playGalaxyChime(progress.soundEnabled);
+              setShowSplash(false);
+            }}
+          />
+        )}
+        <OfflineIndicator language={progress.language} />
       </div>
-      <OfflineIndicator language={progress.language} />
     </div>
   );
 }

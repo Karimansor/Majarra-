@@ -1,0 +1,117 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidCategoryCounts(counts) {
+      return counts is map
+        && counts.keys().hasAll(['letters', 'numbers', 'addition', 'animals', 'memory', 'colors'])
+        && counts.keys().hasOnly(['letters', 'numbers', 'addition', 'animals', 'memory', 'colors'])
+        && counts.letters is int && counts.letters >= 0 && counts.letters <= 200
+        && counts.numbers is int && counts.numbers >= 0 && counts.numbers <= 200
+        && counts.addition is int && counts.addition >= 0 && counts.addition <= 200
+        && counts.animals is int && counts.animals >= 0 && counts.animals <= 200
+        && counts.memory is int && counts.memory >= 0 && counts.memory <= 200
+        && counts.colors is int && counts.colors >= 0 && counts.colors <= 200;
+    }
+
+    function isValidCompletedList(listData) {
+      return listData is list
+        && listData.size() <= 400
+        && (listData.size() == 0 || (listData[0] is string && listData[0].size() >= 1 && listData[0].size() <= 64));
+    }
+
+    function isValidUserProgress(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'childName', 'childAge', 'childAvatar',
+          'totalStars', 'streakDays', 'completedGameIds',
+          'categoryCompleted', 'soundEnabled', 'language',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'childName', 'childAge', 'childAvatar',
+          'totalStars', 'streakDays', 'completedGameIds',
+          'categoryCompleted', 'soundEnabled', 'language',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.childName is string && data.childName.size() >= 1 && data.childName.size() <= 24
+        && data.childAge is int && data.childAge >= 3 && data.childAge <= 10
+        && data.childAvatar is string && data.childAvatar.size() <= 4 && (data.childAvatar == 'boy' || data.childAvatar == 'girl')
+        && data.totalStars is int && data.totalStars >= 0 && data.totalStars <= 100000
+        && data.streakDays is int && data.streakDays >= 1 && data.streakDays <= 36500
+        && isValidCompletedList(data.completedGameIds)
+        && isValidCategoryCounts(data.categoryCompleted)
+        && data.soundEnabled is bool
+        && data.language is string && data.language.size() == 2 && (data.language == 'ar' || data.language == 'en')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProgress(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProgress(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Sync child profile / preferences
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'childName', 'childAge', 'childAvatar', 'soundEnabled', 'language', 'updatedAt'
+          ]) ||
+          // Action 2: Sync stage completion & star rewards (including full profile sync)
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'childName', 'childAge', 'childAvatar',
+            'totalStars', 'streakDays', 'completedGameIds', 'categoryCompleted',
+            'soundEnabled', 'language', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId);
+    }
+  }
+}

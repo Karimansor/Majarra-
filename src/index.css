@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --color-madar-navy: #0d0a6e;
+  --color-madar-navy-deep: #070b78;
+  --color-madar-navy-soft: #1c198d;
+  --color-madar-pink: #ee56cb;
+  --color-madar-pink-light: #ff8be0;
+  --color-madar-blue: #28ace4;
+  --color-madar-blue-dark: #1587bc;
+  --color-madar-green: #13bf5b;
+  --color-madar-green-dark: #0c9445;
+  --color-madar-yellow: #facc13;
+  --color-madar-yellow-dark: #d9aa00;
+  --color-madar-orange: #f46c0d;
+  --color-madar-orange-dark: #c95200;
+  --color-madar-surface: #f4f5fb;
+  --font-sans: "Rubik", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: "Rubik", system-ui, -apple-system, sans-serif;
+    background-color: #f4f5fb;
+    color: #0d0a6e;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Gentle compositor-only animations matching playful kids UI */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wobble {
+  animation: wobble 280ms ease-in-out;
+}
+
+@keyframes galaxySpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes galaxySpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes nebulaPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+@keyframes cometStreak {
+  0% { transform: translate3d(120px, -120px, 0) scaleX(0.4); opacity: 0; }
+  12% { opacity: 1; }
+  65% { opacity: 0.9; }
+  100% { transform: translate3d(-260px, 260px, 0) scaleX(1.1); opacity: 0; }
+}
+
+@keyframes mascotArrive {
+  0% { opacity: 0; transform: scale(0.35) rotate(-14deg); }
+  65% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes wordmarkRise {
+  0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes coreGlow {
+  0%, 100% { transform: scale(0.94); opacity: 0.6; }
+  50% { transform: scale(1.12); opacity: 0.95; }
+}
+
+@keyframes splashExit {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+.animate-galaxy-spin {
+  animation: galaxySpinSlow 18s linear infinite;
+  transform-origin: center;
+}
+
+.animate-galaxy-spin-fast {
+  animation: galaxySpinSlow 9s linear infinite;
+  transform-origin: center;
+}
+
+.animate-galaxy-spin-reverse {
+  animation: galaxySpinReverse 14s linear infinite;
+  transform-origin: center;
+}
+
+.animate-nebula-pulse {
+  animation: nebulaPulse 4.6s ease-in-out infinite;
+}
+
+.animate-comet-1 {
+  animation: cometStreak 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s infinite;
+}
+
+.animate-comet-2 {
+  animation: cometStreak 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s infinite;
+}
+
+.animate-mascot-arrive {
+  animation: mascotArrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-wordmark-rise {
+  animation: wordmarkRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.animate-core-glow {
+  animation: coreGlow 2.4s ease-in-out infinite;
+}
+
+.animate-splash-exit {
+  animation: splashExit 420ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Hide scrollbars cleanly inside simulated mobile viewport */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Space starry backdrop built with radial gradients (no external assets) */
+.madar-space-bg {
+  background-color: #0d0a6e;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(238, 86, 203, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(40, 172, 228, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(28, 25, 141, 0.9) 0%, rgba(7, 11, 120, 1) 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-twinkle,
+  .animate-pop-in,
+  .animate-wobble,
+  .animate-galaxy-spin,
+  .animate-galaxy-spin-fast,
+  .animate-galaxy-spin-reverse,
+  .animate-nebula-pulse,
+  .animate-comet-1,
+  .animate-comet-2,
+  .animate-mascot-arrive,
+  .animate-wordmark-rise,
+  .animate-core-glow,
+  .animate-splash-exit {
+    animation: none;
+  }
+}

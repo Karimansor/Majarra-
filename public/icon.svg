@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="spaceGrad" cx="35%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#1C198D" />
+      <stop offset="65%" stop-color="#0D0A6E" />
+      <stop offset="100%" stop-color="#070B78" />
+    </radialGradient>
+    <clipPath id="planetClip">
+      <circle cx="256" cy="256" r="142" />
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#spaceGrad)" />
+  <!-- Twinkling accent stars -->
+  <circle cx="96" cy="108" r="10" fill="#FACC13" />
+  <circle cx="418" cy="118" r="8" fill="#28ACE4" />
+  <circle cx="108" cy="404" r="7" fill="#13BF5B" />
+  <circle cx="408" cy="388" r="11" fill="#FACC13" />
+  <path d="M138 78 L143 92 L157 97 L143 102 L138 116 L133 102 L119 97 L133 92 Z" fill="#FFFFFF" opacity="0.9" />
+  <!-- Outer planet halo -->
+  <circle cx="256" cy="256" r="168" fill="#EE56CB" opacity="0.2" />
+  <!-- Planet base -->
+  <circle cx="256" cy="256" r="142" fill="#EE56CB" />
+  <g clip-path="url(#planetClip)">
+    <path d="M84 210 Q256 130 434 180 L434 226 Q256 176 84 256 Z" fill="#FF8BE0" />
+    <path d="M78 300 Q256 230 440 280 L440 326 Q256 276 78 350 Z" fill="#FF7AD9" />
+    <path d="M88 378 Q256 326 434 362 L434 420 L88 420 Z" fill="#D93BB7" />
+    <ellipse cx="185" cy="160" rx="46" ry="20" fill="#FFB3EC" opacity="0.6" transform="rotate(-20 185 160)" />
+  </g>
+  <!-- Cute smiling eyes -->
+  <rect x="190" y="176" width="54" height="70" rx="27" fill="#FFFFFF" />
+  <rect x="268" y="176" width="54" height="70" rx="27" fill="#FFFFFF" />
+  <circle cx="222" cy="212" r="16" fill="#0D0A6E" />
+  <circle cx="290" cy="212" r="16" fill="#0D0A6E" />
+  <circle cx="228" cy="204" r="5.5" fill="#FFFFFF" />
+  <circle cx="296" cy="204" r="5.5" fill="#FFFFFF" />
+  <!-- Happy cheeks & smile -->
+  <ellipse cx="170" cy="252" rx="18" ry="10" fill="#FF9CE6" opacity="0.88" />
+  <ellipse cx="342" cy="252" rx="18" ry="10" fill="#FF9CE6" opacity="0.88" />
+  <path d="M214 268 Q256 314 298 268 Z" fill="#0D0A6E" />
+  <path d="M234 290 Q256 304 278 290 Q256 276 234 290 Z" fill="#FF6B9E" />
+</svg>

@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Child learning profile, star balance, and completed stage progression owned by the signed-in Google parent account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning parent account."
+        },
+        "childName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Display name of the child learner."
+        },
+        "childAge": {
+          "type": "integer",
+          "description": "Age of the child learner (3 to 10)."
+        },
+        "childAvatar": {
+          "type": "string",
+          "enum": ["boy", "girl"],
+          "maxLength": 4,
+          "description": "Chosen avatar illustration."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Accumulated stars earned across all stages."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Active daily learning streak count."
+        },
+        "completedGameIds": {
+          "type": "array",
+          "description": "Unique stage IDs completed by the child (max 400)."
+        },
+        "categoryCompleted": {
+          "type": "object",
+          "description": "Per-category completion counts across letters, numbers, addition, animals, memory, and colors."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether synthesized audio cues are enabled."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ar", "en"],
+          "maxLength": 2,
+          "description": "Preferred UI language."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account progress document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync."
+        }
+      },
+      "required": [
+        "ownerId",
+        "childName",
+        "childAge",
+        "childAvatar",
+        "totalStars",
+        "streakDays",
+        "completedGameIds",
+        "categoryCompleted",
+        "soundEnabled",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Owner-isolated child learning progress document synchronized for authenticated Google accounts."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Madar — Arabic Kids Learning App (Flutter UI)",
+  "description": "Interactive Arabic educational app for kids based on the Madar UI design system, with playable mini-games, rewards, progress tracking, and matching Flutter Dart source code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

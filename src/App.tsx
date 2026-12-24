@@ -513,27 +513,25 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070B78] flex items-center justify-center p-0 lg:py-6 lg:px-4">
-      <div
-        dir={isAr ? 'rtl' : 'ltr'}
-        data-testid="madar-phone-stage"
-        className="w-full h-[100dvh] lg:h-[780px] lg:w-[410px] lg:rounded-[40px] lg:border-[10px] lg:border-[#0D0A6E] lg:shadow-[0_24px_60px_rgba(13,10,110,0.35)] bg-white flex flex-col overflow-hidden relative"
-      >
-        <Suspense fallback={<ScreenSuspenseFallback />}>
-          {renderAppScreen()}
-        </Suspense>
-        {showSplash && (
-          <GalaxySplashScreen
-            key={splashKey}
-            language={progress.language}
-            onFinish={() => {
-              playGalaxyChime(progress.soundEnabled);
-              setShowSplash(false);
-            }}
-          />
-        )}
-        <OfflineIndicator language={progress.language} />
-      </div>
+    <div
+      dir={isAr ? 'rtl' : 'ltr'}
+      data-testid="madar-phone-stage"
+      className="w-full min-h-[100dvh] bg-white flex flex-col overflow-hidden relative"
+    >
+      <Suspense fallback={<ScreenSuspenseFallback />}>
+        {renderAppScreen()}
+      </Suspense>
+      {showSplash && (
+        <GalaxySplashScreen
+          key={splashKey}
+          language={progress.language}
+          onFinish={() => {
+            playGalaxyChime(progress.soundEnabled);
+            setShowSplash(false);
+          }}
+        />
+      )}
+      <OfflineIndicator language={progress.language} />
     </div>
   );
 }
